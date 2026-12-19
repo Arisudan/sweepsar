@@ -99,6 +99,13 @@ def load_keepouts(paths: list[str]) -> list[list[LatLon]]:
     return [outer for path in paths for outer, _ in load_polygons(path)]
 
 
+def _summary_json(m, sorties=None) -> str:
+    payload = dataclasses.asdict(m)
+    if sorties is not None:
+        payload["sorties"] = [dataclasses.asdict(so) for so in sorties]
+    return json.dumps(payload, indent=2)
+
+
 def cmd_plan(args: argparse.Namespace) -> int:
     area, holes = load_area(args.area)
     holes = holes + load_keepouts(args.keepout or [])
@@ -125,7 +132,10 @@ def cmd_plan(args: argparse.Namespace) -> int:
                                            indent=2))
         else:
             out.write_text(json.dumps(to_qgc_plan(m), indent=2))
-    print(format_summary(m, sorties))
+    if args.json:
+        print(_summary_json(m, sorties))
+    else:
+        print(format_summary(m, sorties))
     return 0
 
 
@@ -153,8 +163,11 @@ def cmd_square(args: argparse.Namespace) -> int:
         Path(args.svg_out).write_text(to_svg(m, area))
     if args.plan_out:
         Path(args.plan_out).write_text(json.dumps(to_qgc_plan(m), indent=2))
-    print(format_summary(m))
-    print("pattern:      expanding square from the datum (first waypoint); get to the datum first")
+    if args.json:
+        print(_summary_json(m))
+    else:
+        print(format_summary(m))
+        print("pattern:      expanding square from the datum (first waypoint); get to the datum first")
     return 0
 
 
@@ -184,6 +197,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--geojson-out", help="write area and path as GeoJSON")
     s.add_argument("--svg-out", help="write an offline SVG preview of the survey")
     s.add_argument("--plan-out", help="write a QGroundControl .plan file")
+    s.add_argument("--json", action="store_true", help="print summary as JSON")
     s.set_defaults(func=cmd_plan)
     q = sub.add_parser("square", help="expanding-square search around a last-known point")
     q.add_argument("--center", required=True, metavar="LAT,LON", help="datum: the last known point")
@@ -204,6 +218,7 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--geojson-out", help="write area and path as GeoJSON")
     q.add_argument("--svg-out", help="write an offline SVG preview")
     q.add_argument("--plan-out", help="write a QGroundControl .plan file")
+    q.add_argument("--json", action="store_true", help="print summary as JSON")
     q.set_defaults(func=cmd_square)
     args = p.parse_args(argv)
     try:
