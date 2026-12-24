@@ -12,6 +12,7 @@ from tkinter import filedialog, messagebox, ttk
 from types import SimpleNamespace
 
 from . import __version__
+from .export import stale_exports
 from .geo import LocalFrame
 from .model import PlannerModel
 from .render import PALETTE
@@ -352,6 +353,11 @@ class App(tk.Tk):
         if self.model.plan is None:
             messagebox.showinfo("Nothing to export", "Plan a survey first.")
             return
+        if not self._read_params() or self.model.stale:
+            messagebox.showwarning("Plan is out of date",
+                                   "The settings changed since the survey was planned. "
+                                   "Press Plan survey, check the result, then export.")
+            return
         if kind == "plan" and not messagebox.askokcancel("Before you fly", self._checklist(), icon="warning"):
             return
         ext = {"geojson": ".geojson", "plan": ".plan", "svg": ".svg"}[kind]
@@ -373,6 +379,10 @@ class App(tk.Tk):
             return
         names = ", ".join(Path(w).name for w in written)
         self.status.set(f"Exported {names}.")
+        stale = stale_exports(Path(path), written)
+        if stale:
+            messagebox.showwarning("Older files remain",
+                                   f"These are from an earlier export, do not load them: {', '.join(stale)}")
 
     def about(self) -> None:
         messagebox.showinfo(

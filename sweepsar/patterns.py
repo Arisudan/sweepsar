@@ -91,7 +91,9 @@ def plan_expanding_square(
         distance_m=distance,
         flight_time_s=flight_time,
         usable_endurance_s=usable,
-        fits_battery=None if usable is None else flight_time <= usable,
+        # Include the flight back from the last waypoint to the launch point.
+        fits_battery=None if usable is None
+        else flight_time + math.dist(xy[-1], xy[0]) / speed_ms <= usable,
         line_points=waypoints,
         turn_time_s=turn_time_s,
         fixed_time_s=fixed_time_s,

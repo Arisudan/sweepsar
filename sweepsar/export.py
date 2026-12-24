@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import csv
+import re
 from io import StringIO
+from pathlib import Path
 
 from .geo import LatLon
 from .mission import MissionPlan
@@ -85,3 +87,13 @@ def to_qgc_plan(plan: MissionPlan) -> dict:
         "rallyPoints": {"points": [], "version": 2},
         "version": 1,
     }
+
+
+def stale_exports(out: Path, written: list[str]) -> list[str]:
+    """Earlier exports of this name that the latest one did not overwrite."""
+    if not out.parent.is_dir():
+        return []
+    pattern = re.compile(rf"{re.escape(out.stem)}(_\d+)?{re.escape(out.suffix)}")
+    current = {Path(w).name for w in written}
+    return sorted(p.name for p in out.parent.iterdir()
+                  if pattern.fullmatch(p.name) and p.name not in current)

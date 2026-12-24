@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from .geo import LatLon, LocalFrame, is_simple, polygon_area_m2
 from .planner import covered_area_m2, swath_width_m, sweep_lines, track_spacing_m
 from .routing import detour, offset_vertices
+from .sorties import split_sorties
 
 
 @dataclass
@@ -125,6 +126,15 @@ def plan_survey(
             return [a] + [frame.to_latlon(*q) for q in route[1:-1]] + [b]
 
     usable = None if endurance_min is None else endurance_min * 60.0 * (1.0 - reserve_fraction)
+    # "Fits" must include flying back to launch. Ask the sortie splitter, so the two always agree.
+    fits = None
+    if usable is not None:
+        try:
+            fits = usable > 0 and len(split_sorties(
+                [frame.to_latlon(*pt) for pt in line_points], speed_ms, usable,
+                route=router, turn_s=turn_time_s, fixed_s=fixed_time_s)) == 1
+        except ValueError:
+            fits = False
     return MissionPlan(
         waypoints=[frame.to_latlon(*pt) for pt in path],
         altitude_m=altitude_m,
@@ -136,7 +146,7 @@ def plan_survey(
         distance_m=distance,
         flight_time_s=flight_time,
         usable_endurance_s=usable,
-        fits_battery=None if usable is None else flight_time <= usable,
+        fits_battery=fits,
         holes=[list(h) for h in rings],
         holes_buffered=[[frame.to_latlon(*p) for p in g] for g in grown],
         line_points=[frame.to_latlon(*pt) for pt in line_points],

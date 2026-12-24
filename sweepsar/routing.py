@@ -31,7 +31,14 @@ def offset_vertices(poly: list[XY], clearance_m: float) -> list[XY]:
         if bl < 1e-9:
             bx, by, bl = n1[0], n1[1], 1.0
         bx, by = bx / bl, by / bl
-        cos_half = max(bx * n1[0] + by * n1[1], 0.3)
+        cos_half = bx * n1[0] + by * n1[1]
+        if cos_half < 0.3 and e1[0] * e2[1] - e1[1] * e2[0] > 0:
+            # Very sharp outward corner: one mitre point would be far away or, if capped, too
+            # close. Cap it with two points that are both a full clearance beyond the tip.
+            out.append((cx + (n1[0] + e1[0] / l1) * clearance_m, cy + (n1[1] + e1[1] / l1) * clearance_m))
+            out.append((cx + (n2[0] - e2[0] / l2) * clearance_m, cy + (n2[1] - e2[1] / l2) * clearance_m))
+            continue
+        cos_half = max(cos_half, 0.3)
         out.append((cx + bx * clearance_m / cos_half, cy + by * clearance_m / cos_half))
     return out
 

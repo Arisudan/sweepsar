@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from . import __version__
-from .export import to_csv, to_geojson, to_qgc_plan
+from .export import stale_exports, to_csv, to_geojson, to_qgc_plan
 from .geo import LatLon
 from .mission import plan_survey
 from .patterns import bounding_polygon, plan_expanding_square
@@ -103,6 +103,16 @@ def load_keepouts(paths: list[str]) -> list[list[LatLon]]:
     return [outer for path in paths for outer, _ in load_polygons(path)]
 
 
+def _report_written(out: Path, written: list[str]) -> None:
+    """Say what was written (on stderr, so --json output stays clean) and flag older files."""
+    if len(written) > 1:
+        print("wrote: " + ", ".join(written), file=sys.stderr)
+    stale = stale_exports(out, written)
+    if stale:
+        print(f"warning: older files from an earlier export are still in {out.parent}: "
+              f"{', '.join(stale)}. Do not load them.", file=sys.stderr)
+
+
 def cmd_plan(args: argparse.Namespace) -> int:
     area, holes = load_area(args.area)
     holes = holes + load_keepouts(args.keepout or [])
@@ -122,21 +132,29 @@ def cmd_plan(args: argparse.Namespace) -> int:
         Path(args.svg_out).write_text(to_svg(m, area, sorties), encoding="utf-8")
     if args.plan_out:
         out = Path(args.plan_out)
+        written = []
         if sorties and len(sorties) > 1:
             for i, so in enumerate(sorties, start=1):
                 part = out.with_name(f"{out.stem}_{i}{out.suffix}")
                 data = to_qgc_plan(dataclasses.replace(m, waypoints=so.waypoints))
                 part.write_text(json.dumps(data, indent=2), encoding="utf-8")
+                written.append(str(part))
         else:
             out.write_text(json.dumps(to_qgc_plan(m), indent=2), encoding="utf-8")
+            written.append(str(out))
+        _report_written(out, written)
     if args.csv_out:
         out = Path(args.csv_out)
+        written = []
         if sorties and len(sorties) > 1:
             for i, so in enumerate(sorties, start=1):
                 part = out.with_name(f"{out.stem}_{i}{out.suffix}")
                 part.write_text(to_csv(dataclasses.replace(m, waypoints=so.waypoints)), encoding="utf-8")
+                written.append(str(part))
         else:
             out.write_text(to_csv(m), encoding="utf-8")
+            written.append(str(out))
+        _report_written(out, written)
     if args.json_output:
         print(json.dumps(summary_dict(m, sorties)))
     else:
