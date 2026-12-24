@@ -71,6 +71,8 @@ battery, allowance and output options work as for `plan`; `--heading` sets the d
 The path is one flight starting at the datum, with no sorties, and it does not know about keep-out zones.
 Use it for a small, high-probability area first, then cover the wider area with `plan`.
 
+Add `--json` to print the same machine-readable summary as `plan --json` (`sorties` is empty).
+
 ## 3. Read the result
 
 ```text

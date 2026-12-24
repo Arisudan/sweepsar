@@ -170,8 +170,11 @@ def cmd_square(args: argparse.Namespace) -> int:
         Path(args.plan_out).write_text(json.dumps(to_qgc_plan(m), indent=2), encoding="utf-8")
     if args.csv_out:
         Path(args.csv_out).write_text(to_csv(m), encoding="utf-8")
-    print(format_summary(m))
-    print("pattern:      expanding square from the datum (first waypoint); get to the datum first")
+    if args.json_output:
+        print(json.dumps(summary_dict(m), indent=2, allow_nan=False))
+    else:
+        print(format_summary(m))
+        print("pattern:      expanding square from the datum (first waypoint); get to the datum first")
     return 0
 
 
@@ -225,6 +228,8 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--geojson-out", help="write area and path as GeoJSON")
     q.add_argument("--svg-out", help="write an offline SVG preview")
     q.add_argument("--plan-out", help="write a QGroundControl .plan file")
+    q.add_argument("--json", dest="json_output", action="store_true",
+                   help="print the summary as machine-readable JSON")
     q.add_argument("--csv-out", help="write waypoint coordinates and altitude as CSV")
     q.set_defaults(func=cmd_square)
     args = p.parse_args(argv)
