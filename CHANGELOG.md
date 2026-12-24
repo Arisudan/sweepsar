@@ -6,6 +6,8 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-24
+
 ### Added
 - Add `sweepsar --version` to display the installed version.
 - Typing: ship `sweepsar/py.typed` (PEP 561) and run `mypy sweepsar` in CI on Python 3.12 and 3.13.
@@ -78,7 +80,8 @@ All notable changes are documented here. The format follows
 - Export to GeoJSON, a minimal QGroundControl `.plan` (waypoints only) and an offline SVG preview.
 - `docs/` with a user guide, the maths and safety notes.
 
-[Unreleased]: https://github.com/Arisudan/sweepsar/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/Arisudan/sweepsar/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/Arisudan/sweepsar/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Arisudan/sweepsar/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/Arisudan/sweepsar/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Arisudan/sweepsar/compare/v0.2.0...v0.3.0

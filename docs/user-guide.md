@@ -14,8 +14,6 @@ cd sweepsar
 pip install -e .
 ```
 
-`--version`, `--json` and `--csv-out` are newer than release 0.4.0; install from a clone to use them until the next release.
-
 Python 3.9 or newer. There are no runtime dependencies. `sweepsar --version` shows what is installed.
 
 ## 1. Describe the search area
