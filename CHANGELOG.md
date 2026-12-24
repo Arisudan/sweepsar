@@ -18,11 +18,7 @@ All notable changes are documented here. The format follows
 
 ### Fixed
 - Reject self-intersecting (bow-tie) search areas and keep-out zones before planning.
-
-### Fixed
 - `sweepsar plan` reports non-positive endurance as an `endurance_min` error.
-
-### Fixed
 - Explicitly use UTF-8 encoding for reading GeoJSON inputs and writing GeoJSON, SVG, and QGroundControl `.plan` files.
 
 ## [0.4.0] - 2026-12-17

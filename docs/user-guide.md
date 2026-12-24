@@ -3,12 +3,20 @@
 ## Install
 
 ```bash
+pip install sweepsar
+```
+
+To use the bundled examples, install from a clone instead:
+
+```bash
 git clone https://github.com/Arisudan/sweepsar.git
 cd sweepsar
 pip install -e .
 ```
 
-Python 3.9 or newer. There are no runtime dependencies.
+`--version`, `--json` and `--csv-out` are newer than release 0.4.0; install from a clone to use them until the next release.
+
+Python 3.9 or newer. There are no runtime dependencies. `sweepsar --version` shows what is installed.
 
 ## 1. Describe the search area
 
@@ -47,7 +55,11 @@ sweepsar plan examples/field.geojson --altitude 60 --speed 10 --endurance-min 20
 | `--sensor-width`, `--focal-length` | Camera in mm | 13.2, 8.8 |
 | `--endurance-min` | Battery endurance in minutes, enables the battery check and sorties | off |
 | `--reserve` | Fraction of the battery held back | 0.25 |
-| `--geojson-out`, `--plan-out`, `--svg-out` | Output files | off |
+| `--turn-time` | Seconds lost in each turn between lines | 0 |
+| `--flight-overhead` | Seconds per flight for takeoff, climb, descent and landing | 0 |
+| `--keepout FILE` | GeoJSON/KML whose polygons are keep-out zones (repeatable) | none |
+| `--keepout-buffer` | Safety margin around keep-out zones in metres | 5 |
+| `--geojson-out`, `--plan-out`, `--svg-out`, `--csv-out` | Output files | off |
 | `--json` | Print the summary as machine-readable JSON in SI units | off |
 
 Lines along the long side of the area usually mean fewer lines and fewer turns, but on concave shapes the extra transit across notches can make the total path longer. Try two or three headings and compare (on the bundled `flood_plain.geojson`, heading 0 gives 7.13 km and heading 90 gives 8.63 km).
@@ -92,6 +104,7 @@ ends at the **first waypoint** of the survey, which it treats as the launch poin
 - **`.svg`**: open in any browser. Green dot is the start, red dot the end. Works offline.
 - **`.geojson`**: contains the area and the flight path. Open in QGIS or geojson.io to check it
   against a real map.
+- **`.csv`**: waypoint index, latitude, longitude and altitude, for spreadsheets and other tools.
 - **`.plan`**: a minimal QGroundControl mission holding only survey waypoints at the chosen
   altitude (relative to the takeoff point). General steps in QGroundControl: open the Plan view,
   load the file, then add your own takeoff and return-to-launch items, set failsafes, and review
