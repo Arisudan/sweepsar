@@ -1,0 +1,30 @@
+name: Welcome new contributors
+
+# pull_request_target so the bot can comment on PRs from forks. It must never check out or run PR code.
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  welcome:
+    if: >-
+      github.event.sender.type == 'User' &&
+      contains(fromJSON('["FIRST_TIME_CONTRIBUTOR","FIRST_TIMER","NONE"]'),
+               github.event.issue.author_association || github.event.pull_request.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const guide = `https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/CONTRIBUTING.md`;
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: context.issue.number,
+              body: `Thanks for taking part, and welcome. This is an automated note: [CONTRIBUTING.md](${guide}) has the setup steps and checks to run. A maintainer will reply here.`,
+            });
