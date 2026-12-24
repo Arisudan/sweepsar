@@ -77,6 +77,8 @@ pip install sweepsar
 sweepsar plan --help
 ```
 
+`--version`, `--json` and `--csv-out` are newer than release 0.4.0; install from a clone to use them until the next release.
+
 To try the bundled example areas, install from a clone instead:
 
 ```bash
@@ -219,7 +221,7 @@ The full derivation is in [docs/how-it-works.md](https://github.com/Arisudan/swe
 
 ## Roadmap
 
-- [ ] Terrain-aware altitude
+- [ ] Terrain-aware altitude ([design proposal](https://github.com/Arisudan/sweepsar/blob/main/docs/design-terrain-altitude.md))
 - [ ] Compact-block splitting of large areas into sorties
 - [ ] Interactive web map
 - [ ] Along-track overlap and camera trigger distance
@@ -236,7 +238,9 @@ sweepsar/
   planner.py    camera swath, line spacing, sweep-line generation
   mission.py    survey summary: distance, time, battery check
   sorties.py    split a survey into battery-sized sorties
-  export.py     GeoJSON and QGroundControl plan export
+  patterns.py   expanding-square search pattern
+  routing.py    routes around keep-out zones
+  export.py     GeoJSON, CSV and QGroundControl plan export
   render.py     offline SVG preview
   cli.py        the `sweepsar` command
   gui.py        the `sweepsar-gui` desktop app (Tk)
@@ -261,7 +265,7 @@ Read [CONTRIBUTING.md](https://github.com/Arisudan/sweepsar/blob/main/CONTRIBUTI
 
 ```bash
 pip install -e ".[dev]"
-ruff check . && xvfb-run -a pytest -q
+ruff check . && mypy sweepsar && xvfb-run -a pytest -q
 ```
 
 If SweepSAR is useful to you, a star helps other people find it.
