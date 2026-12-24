@@ -77,8 +77,6 @@ pip install sweepsar
 sweepsar plan --help
 ```
 
-`--version`, `--json` and `--csv-out` are newer than release 0.4.0; install from a clone to use them until the next release.
-
 To try the bundled example areas, install from a clone instead:
 
 ```bash
