@@ -6,6 +6,8 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-24
+
 ### Fixed
 - Every sortie `.plan` sets planned home to the shared launch point.
 - GeoJSON with altitude values or a UTF-8 BOM now loads.
@@ -89,7 +91,8 @@ All notable changes are documented here. The format follows
 - Export to GeoJSON, a minimal QGroundControl `.plan` (waypoints only) and an offline SVG preview.
 - `docs/` with a user guide, the maths and safety notes.
 
-[Unreleased]: https://github.com/Arisudan/sweepsar/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/Arisudan/sweepsar/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/Arisudan/sweepsar/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/Arisudan/sweepsar/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Arisudan/sweepsar/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/Arisudan/sweepsar/compare/v0.3.0...v0.3.1
