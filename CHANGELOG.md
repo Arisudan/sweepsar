@@ -17,6 +17,10 @@ All notable changes are documented here. The format follows
 - Optional pre-commit hooks for Ruff and whitespace checks.
 
 ### Fixed
+- The battery verdict now includes the return to launch (`plan` and `square`).
+- The desktop app refuses to export when the settings changed since planning.
+- Exports list the numbered files written and warn about older ones left in the same folder.
+- Keep-out margins are no longer cut short at very sharp corners.
 - Reject self-intersecting (bow-tie) search areas and keep-out zones before planning.
 - `sweepsar plan` reports non-positive endurance as an `endurance_min` error.
 - Explicitly use UTF-8 encoding for reading GeoJSON inputs and writing GeoJSON, SVG, and QGroundControl `.plan` files.

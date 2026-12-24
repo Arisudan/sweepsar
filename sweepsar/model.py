@@ -39,6 +39,12 @@ class PlannerModel:
         self.plan: MissionPlan | None = None
         self.sorties: list[Sortie] | None = None
         self.error: str | None = None
+        self._planned: Params | None = None
+
+    @property
+    def stale(self) -> bool:
+        """True when the parameters no longer match the ones the plan was made with."""
+        return self.plan is not None and self.params != self._planned
 
     def load_area(self, path: str) -> None:
         outer, holes = load_area(path)
@@ -71,6 +77,7 @@ class PlannerModel:
         self.plan = self.sorties = None
         self.error = None
         p = self.params
+        self._planned = dataclasses.replace(p)
         try:
             self.plan = plan_survey(
                 self.area, p.altitude_m, p.speed_ms, p.side_overlap, p.heading_deg,
