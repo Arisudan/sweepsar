@@ -9,12 +9,13 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .export import to_geojson, to_qgc_plan
+from . import __version__
+from .export import to_csv, to_geojson, to_qgc_plan
 from .geo import LatLon
 from .mission import plan_survey
 from .patterns import bounding_polygon, plan_expanding_square
 from .render import to_svg
-from .report import format_summary
+from .report import format_summary, summary_dict
 from .sorties import sorties_for
 
 
@@ -40,7 +41,7 @@ def _kml_polygons(path: str) -> list[list[list[LatLon]]]:
     for poly in root.iter():
         if _tag(poly) != "Polygon":
             continue
-        outer: list[LatLon] = []
+        outer: list[list[LatLon]] = []
         holes: list[list[LatLon]] = []
         for boundary in poly.iter():
             kind = _tag(boundary)
@@ -48,7 +49,10 @@ def _kml_polygons(path: str) -> list[list[list[LatLon]]]:
                 continue
             for node in boundary.iter():
                 if _tag(node) == "coordinates" and node.text:
-                    (outer if kind == "outerBoundaryIs" else holes).append(_kml_ring(node))
+                    if kind == "outerBoundaryIs":
+                        outer.append(_kml_ring(node))
+                    else:
+                        holes.append(_kml_ring(node))
         if not outer:  # no boundary wrappers: take the first coordinates element
             for node in poly.iter():
                 if _tag(node) == "coordinates" and node.text:
@@ -60,7 +64,7 @@ def _kml_polygons(path: str) -> list[list[list[LatLon]]]:
 
 
 def _geojson_polygons(path: str) -> list[list[list[LatLon]]]:
-    with open(path) as fh:
+    with open(path, encoding="utf-8") as fh:
         obj = json.load(fh)
     if obj.get("type") == "FeatureCollection":
         geoms = [f.get("geometry") or {} for f in obj.get("features", [])]
@@ -99,13 +103,6 @@ def load_keepouts(paths: list[str]) -> list[list[LatLon]]:
     return [outer for path in paths for outer, _ in load_polygons(path)]
 
 
-def _summary_json(m, sorties=None) -> str:
-    payload = dataclasses.asdict(m)
-    if sorties is not None:
-        payload["sorties"] = [dataclasses.asdict(so) for so in sorties]
-    return json.dumps(payload, indent=2)
-
-
 def cmd_plan(args: argparse.Namespace) -> int:
     area, holes = load_area(args.area)
     holes = holes + load_keepouts(args.keepout or [])
@@ -116,24 +113,32 @@ def cmd_plan(args: argparse.Namespace) -> int:
         turn_time_s=args.turn_time, fixed_time_s=args.flight_overhead,
     )
     if args.geojson_out:
-        with open(args.geojson_out, "w") as fh:
+        with open(args.geojson_out, "w", encoding="utf-8") as fh:
             json.dump(to_geojson(m, area), fh, indent=2)
     sorties = None
     if m.usable_endurance_s is not None:
         sorties = sorties_for(m)
     if args.svg_out:
-        Path(args.svg_out).write_text(to_svg(m, area, sorties))
+        Path(args.svg_out).write_text(to_svg(m, area, sorties), encoding="utf-8")
     if args.plan_out:
         out = Path(args.plan_out)
         if sorties and len(sorties) > 1:
             for i, so in enumerate(sorties, start=1):
                 part = out.with_name(f"{out.stem}_{i}{out.suffix}")
-                part.write_text(json.dumps(to_qgc_plan(dataclasses.replace(m, waypoints=so.waypoints)),
-                                           indent=2))
+                data = to_qgc_plan(dataclasses.replace(m, waypoints=so.waypoints))
+                part.write_text(json.dumps(data, indent=2), encoding="utf-8")
         else:
-            out.write_text(json.dumps(to_qgc_plan(m), indent=2))
-    if args.json:
-        print(_summary_json(m, sorties))
+            out.write_text(json.dumps(to_qgc_plan(m), indent=2), encoding="utf-8")
+    if args.csv_out:
+        out = Path(args.csv_out)
+        if sorties and len(sorties) > 1:
+            for i, so in enumerate(sorties, start=1):
+                part = out.with_name(f"{out.stem}_{i}{out.suffix}")
+                part.write_text(to_csv(dataclasses.replace(m, waypoints=so.waypoints)), encoding="utf-8")
+        else:
+            out.write_text(to_csv(m), encoding="utf-8")
+    if args.json_output:
+        print(json.dumps(summary_dict(m, sorties)))
     else:
         print(format_summary(m, sorties))
     return 0
@@ -157,14 +162,16 @@ def cmd_square(args: argparse.Namespace) -> int:
     )
     area = bounding_polygon(m)
     if args.geojson_out:
-        with open(args.geojson_out, "w") as fh:
+        with open(args.geojson_out, "w", encoding="utf-8") as fh:
             json.dump(to_geojson(m, area), fh, indent=2)
     if args.svg_out:
-        Path(args.svg_out).write_text(to_svg(m, area))
+        Path(args.svg_out).write_text(to_svg(m, area), encoding="utf-8")
     if args.plan_out:
-        Path(args.plan_out).write_text(json.dumps(to_qgc_plan(m), indent=2))
-    if args.json:
-        print(_summary_json(m))
+        Path(args.plan_out).write_text(json.dumps(to_qgc_plan(m), indent=2), encoding="utf-8")
+    if args.csv_out:
+        Path(args.csv_out).write_text(to_csv(m), encoding="utf-8")
+    if args.json_output:
+        print(json.dumps(summary_dict(m), indent=2, allow_nan=False))
     else:
         print(format_summary(m))
         print("pattern:      expanding square from the datum (first waypoint); get to the datum first")
@@ -173,6 +180,7 @@ def cmd_square(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="sweepsar", description=__doc__)
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("plan", help="plan a lawn-mower survey of a GeoJSON polygon")
     s.add_argument("area", help="GeoJSON or KML file containing the search-area Polygon")
@@ -197,7 +205,9 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--geojson-out", help="write area and path as GeoJSON")
     s.add_argument("--svg-out", help="write an offline SVG preview of the survey")
     s.add_argument("--plan-out", help="write a QGroundControl .plan file")
-    s.add_argument("--json", action="store_true", help="print summary as JSON")
+    s.add_argument("--json", dest="json_output", action="store_true",
+                   help="print the summary as machine-readable JSON")
+    s.add_argument("--csv-out", help="write waypoint coordinates and altitude as CSV")
     s.set_defaults(func=cmd_plan)
     q = sub.add_parser("square", help="expanding-square search around a last-known point")
     q.add_argument("--center", required=True, metavar="LAT,LON", help="datum: the last known point")
@@ -218,7 +228,9 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--geojson-out", help="write area and path as GeoJSON")
     q.add_argument("--svg-out", help="write an offline SVG preview")
     q.add_argument("--plan-out", help="write a QGroundControl .plan file")
-    q.add_argument("--json", action="store_true", help="print summary as JSON")
+    q.add_argument("--json", dest="json_output", action="store_true",
+                   help="print the summary as machine-readable JSON")
+    q.add_argument("--csv-out", help="write waypoint coordinates and altitude as CSV")
     q.set_defaults(func=cmd_square)
     args = p.parse_args(argv)
     try:

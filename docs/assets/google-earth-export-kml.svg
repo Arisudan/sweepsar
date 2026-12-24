@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-labelledby="title description">
+  <title id="title">Illustration: export a Google Earth Pro polygon as KML</title>
+  <desc id="description">A simplified Places panel context menu and a Save Place As dialog with the KML format selected.</desc>
+  <rect width="900" height="500" rx="12" fill="#f3f5f7"/>
+  <rect x="1" y="1" width="898" height="498" rx="12" fill="none" stroke="#aab3bb" stroke-width="2"/>
+  <rect x="1" y="1" width="898" height="38" rx="12" fill="#e2e6e9"/>
+  <circle cx="20" cy="20" r="6" fill="#ed6a5e"/>
+  <circle cx="40" cy="20" r="6" fill="#f4bf4f"/>
+  <circle cx="60" cy="20" r="6" fill="#61c454"/>
+  <text x="450" y="25" text-anchor="middle" fill="#263238" font-family="Arial, sans-serif" font-size="15">Google Earth Pro — illustrative view</text>
+  <rect x="1" y="39" width="260" height="460" fill="#f7f8f9"/>
+  <line x1="261" y1="39" x2="261" y2="499" stroke="#c4cbd0"/>
+  <text x="22" y="71" fill="#27343b" font-family="Arial, sans-serif" font-size="15" font-weight="bold">Places</text>
+  <text x="33" y="108" fill="#48545b" font-family="Arial, sans-serif" font-size="13">▾ My Places</text>
+  <rect x="20" y="123" width="208" height="31" rx="4" fill="#e6f2fa"/>
+  <text x="43" y="144" fill="#25343c" font-family="Arial, sans-serif" font-size="13">◉ Search Area</text>
+  <rect x="40" y="163" width="207" height="191" rx="5" fill="#fff" stroke="#88949b" stroke-width="2"/>
+  <text x="58" y="190" fill="#263238" font-family="Arial, sans-serif" font-size="13">Fly To Here</text>
+  <text x="58" y="219" fill="#263238" font-family="Arial, sans-serif" font-size="13">Get Info</text>
+  <line x1="40" y1="231" x2="247" y2="231" stroke="#d4dadd"/>
+  <rect x="42" y="239" width="203" height="30" fill="#e6f2fa"/>
+  <text x="58" y="259" fill="#263238" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Save Place As…</text>
+  <text x="58" y="291" fill="#263238" font-family="Arial, sans-serif" font-size="13">Delete</text>
+  <text x="58" y="323" fill="#263238" font-family="Arial, sans-serif" font-size="13">Properties</text>
+  <rect x="261" y="39" width="638" height="460" fill="#dce8d8"/>
+  <path d="M261 112 C345 92 422 150 493 126 S636 94 714 137 S820 148 899 110 L899 212 C811 242 755 218 687 251 S530 270 455 231 S347 193 261 228Z" fill="#c6d9bb"/>
+  <path d="M261 351 C347 315 403 359 478 334 S615 328 698 371 S824 407 899 385 L899 499 L261 499Z" fill="#c6d9bb"/>
+  <path d="M291 290 C375 266 432 294 493 251 S584 195 644 222 S735 285 802 264 S859 242 899 249" fill="none" stroke="#f8f7ed" stroke-width="17"/>
+  <path d="M291 290 C375 266 432 294 493 251 S584 195 644 222 S735 285 802 264 S859 242 899 249" fill="none" stroke="#d3c7a6" stroke-width="2"/>
+  <path d="M376 164 L736 152 L784 339 L562 385 L386 319Z" fill="#3ba66b" fill-opacity=".25" stroke="#087e45" stroke-width="4"/>
+  <rect x="319" y="167" width="466" height="259" rx="6" fill="#fff" stroke="#75828a" stroke-width="2"/>
+  <rect x="319" y="167" width="466" height="34" rx="6" fill="#e7ebee"/>
+  <text x="338" y="190" fill="#263238" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Save Place As</text>
+  <text x="344" y="235" fill="#39474f" font-family="Arial, sans-serif" font-size="13">File name:</text>
+  <rect x="430" y="215" width="329" height="28" rx="3" fill="#fff" stroke="#aab3bb"/>
+  <text x="440" y="234" fill="#263238" font-family="Arial, sans-serif" font-size="13">search-area.kml</text>
+  <text x="344" y="278" fill="#39474f" font-family="Arial, sans-serif" font-size="13">Save as type:</text>
+  <rect x="430" y="258" width="329" height="31" rx="3" fill="#fff" stroke="#087e45" stroke-width="2"/>
+  <text x="440" y="278" fill="#263238" font-family="Arial, sans-serif" font-size="13">Kml (*.kml)</text>
+  <path d="M738 269 L749 269 L743 278Z" fill="#48545b"/>
+  <rect x="644" y="378" width="55" height="27" rx="4" fill="#e9eef1" stroke="#aab3bb"/>
+  <text x="671" y="396" text-anchor="middle" fill="#263238" font-family="Arial, sans-serif" font-size="12">Save</text>
+  <rect x="708" y="378" width="58" height="27" rx="4" fill="#e9eef1" stroke="#aab3bb"/>
+  <text x="737" y="396" text-anchor="middle" fill="#263238" font-family="Arial, sans-serif" font-size="12">Cancel</text>
+</svg>

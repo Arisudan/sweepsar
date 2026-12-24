@@ -47,5 +47,7 @@ def test_time_includes_round_trip_from_home():
 def test_rejects_bad_input():
     with pytest.raises(ValueError):
         split_sorties(LINES[:3], 10, 100)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="^speed_ms must be positive$"):
         split_sorties(LINES, 0, 100)
+    with pytest.raises(ValueError, match="^usable_s must be positive$"):
+        split_sorties(LINES, 10, 0)

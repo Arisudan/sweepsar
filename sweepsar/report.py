@@ -6,6 +6,23 @@ from .mission import MissionPlan
 from .sorties import Sortie
 
 
+def summary_dict(m: MissionPlan, sorties: list[Sortie] | None = None) -> dict[str, object]:
+    return {
+        "area_m2": m.area_m2,
+        "line_count": m.line_count,
+        "spacing_m": m.spacing_m,
+        "swath_m": m.swath_m,
+        "distance_m": m.distance_m,
+        "flight_time_s": m.flight_time_s,
+        "fits_battery": m.fits_battery,
+        "keepout_zone_count": len(m.holes),
+        "sorties": [
+            {"flight_time_s": so.flight_time_s, "distance_m": so.distance_m}
+            for so in sorties or []
+        ],
+    }
+
+
 def _basis(m: MissionPlan) -> str:
     if m.turn_time_s or m.fixed_time_s:
         return f"includes {m.turns} turn(s) at {m.turn_time_s:g} s and {m.fixed_time_s:g} s per flight; no wind"
@@ -21,7 +38,7 @@ def format_summary(m: MissionPlan, sorties: list[Sortie] | None = None) -> str:
     ]
     if m.holes:
         lines.insert(1, f"keep-out:     {len(m.holes)} zone(s), flown around (area is net of them)")
-    if m.fits_battery is not None:
+    if m.fits_battery is not None and m.usable_endurance_s is not None:
         verdict = "OK" if m.fits_battery else "DOES NOT FIT in one flight" + (": see sorties below" if sorties else "")
         lines.append(f"battery:      {verdict} (usable {m.usable_endurance_s / 60:.1f} min)")
     if sorties:

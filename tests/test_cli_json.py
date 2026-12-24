@@ -13,7 +13,8 @@ class CliJsonTests(unittest.TestCase):
             rc = main(["square", "--center", "13.0827,80.2707", "--radius", "100", "--altitude", "50", "--speed", "10", "--json"])
         self.assertEqual(rc, 0)
         data = json.loads(buf.getvalue())
-        self.assertIn("waypoints", data)
+        self.assertGreater(data["line_count"], 0)
+        self.assertEqual(data["sorties"], [])
 
 
 if __name__ == "__main__":

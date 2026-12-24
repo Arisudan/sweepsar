@@ -61,8 +61,8 @@ def test_exports(tmp_path):
     m.export_svg(str(tmp_path / "a.svg"))
     written = m.export_plans(str(tmp_path / "a.plan"))
     assert written == [str(tmp_path / "a.plan")]
-    assert json.loads((tmp_path / "a.geojson").read_text())["type"] == "FeatureCollection"
-    assert (tmp_path / "a.svg").read_text().startswith("<svg")
+    assert json.loads((tmp_path / "a.geojson").read_text(encoding="utf-8"))["type"] == "FeatureCollection"
+    assert (tmp_path / "a.svg").read_text(encoding="utf-8").startswith("<svg")
 
 
 def test_exports_number_plans_per_sortie(tmp_path):

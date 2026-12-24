@@ -1,6 +1,6 @@
 import pytest
 
-from sweepsar.geo import LocalFrame, haversine_m, polygon_area_m2
+from sweepsar.geo import LocalFrame, haversine_m, is_simple, polygon_area_m2
 
 
 def test_haversine_one_degree_of_latitude():
@@ -32,3 +32,11 @@ def test_polygon_area_square():
 def test_polygon_area_orientation_independent():
     sq = [(0, 0), (100, 0), (100, 100), (0, 100)]
     assert polygon_area_m2(sq[::-1]) == pytest.approx(10000.0)
+
+
+def test_is_simple_accepts_simple_and_concave_and_rejects_bowtie():
+    assert is_simple([(0, 0), (100, 0), (100, 100), (0, 100)])
+    assert is_simple([(0, 0), (100, 0), (100, 50), (50, 50), (50, 100), (0, 100)])
+    assert not is_simple([(0, 0), (100, 100), (100, 0), (0, 100)])
+    # Touching at a single shared vertex is allowed (only proper crossings are rejected).
+    assert is_simple([(0, 0), (50, 50), (100, 0), (100, 100), (50, 50), (0, 100)])

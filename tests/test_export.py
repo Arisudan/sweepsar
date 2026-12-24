@@ -1,6 +1,8 @@
+import csv
 import json
+from io import StringIO
 
-from sweepsar.export import to_geojson, to_qgc_plan
+from sweepsar.export import to_csv, to_geojson, to_qgc_plan
 from sweepsar.geo import LocalFrame
 from sweepsar.mission import plan_survey
 
@@ -42,3 +44,13 @@ def test_qgc_plan_has_no_takeoff_or_rtl():
     _, plan = _plan()
     commands = {i["command"] for i in to_qgc_plan(plan)["mission"]["items"]}
     assert commands == {16}
+
+
+def test_csv_header_and_waypoints():
+    _, plan = _plan()
+    rows = list(csv.reader(StringIO(to_csv(plan))))
+    assert rows[0] == ["index", "lat", "lon", "altitude_m"]
+    assert len(rows) == len(plan.waypoints) + 1
+    assert rows[1] == [
+        "1", f"{plan.waypoints[0][0]:.7f}", f"{plan.waypoints[0][1]:.7f}", "60"
+    ]

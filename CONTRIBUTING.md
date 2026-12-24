@@ -3,6 +3,9 @@
 Thanks for helping. sweepsar is a small, dependency-free planner, and contributions of all sizes
 are welcome: bug reports, docs, tests, features.
 
+If you find sweepsar useful, a star on the repository helps others find it. It is entirely optional
+and never a condition for contributing.
+
 ## Ground rules
 
 - **Safety first.** sweepsar only plans. Changes must never add code that connects to, arms,
@@ -28,7 +31,7 @@ A checklist for newcomers. Every step is small, and we are glad to help with any
 3. **Create a branch**: `git checkout -b feat/short-description`.
 4. **Set up**: `pip install -e ".[dev]"` (see below).
 5. **Make the change** and add a test for it.
-6. **Run the checks**: `ruff check . && xvfb-run -a pytest -q`.
+6. **Run the checks**: `ruff check . && mypy sweepsar && xvfb-run -a pytest -q`.
 7. **Commit** with a [Conventional Commit](https://www.conventionalcommits.org/) message, for example `feat: add --version flag`.
 8. **Push** to your fork and open a pull request. Fill in the template and write `Closes #<issue number>`.
 9. **Respond to review.** Review is a normal part of the process, not a judgement. Push follow-up commits to the same branch.
@@ -47,11 +50,17 @@ ruff check . && xvfb-run -a pytest -q   # xvfb is only needed for the desktop-ap
 
 Python 3.9 or newer is supported, so avoid syntax newer than 3.9 at runtime.
 
+## Optional: pre-commit
+
+After installing the development dependencies, run `pre-commit install` to run Ruff and
+whitespace checks automatically before each commit. To run the hooks across the whole
+repository, use `pre-commit run --all-files`.
+
 ## Making a change
 
 1. Branch from `main`: `git checkout -b feat/short-description`.
 2. Add or update tests. Every behaviour change needs a test.
-3. Run `ruff check .` and `pytest -q`. CI runs the same checks.
+3. Run `ruff check .`, `mypy sweepsar`, and `pytest -q`. CI runs the same checks.
 4. Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`,
    `test:`, `chore:`, `refactor:`.
 5. Open a pull request and fill in the template. Keep it small and focused.

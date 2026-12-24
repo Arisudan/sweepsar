@@ -43,8 +43,10 @@ def split_sorties(
     `turn_s` is added for every turn between two lines of a sortie and `fixed_s` once per sortie
     (takeoff, climb, descent, landing). Both default to 0.
     """
-    if speed_ms <= 0 or usable_s <= 0:
-        raise ValueError("speed_ms and usable_s must be positive")
+    if speed_ms <= 0:
+        raise ValueError("speed_ms must be positive")
+    if usable_s <= 0:
+        raise ValueError("usable_s must be positive")
     if len(waypoints) < 2 or len(waypoints) % 2:
         raise ValueError("waypoints must be a non-empty list of line start/end pairs")
     home = home or waypoints[0]

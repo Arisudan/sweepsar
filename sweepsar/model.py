@@ -98,10 +98,13 @@ class PlannerModel:
         return self.plan
 
     def export_geojson(self, path: str) -> None:
-        Path(path).write_text(json.dumps(to_geojson(self._require_plan(), self.area), indent=2))
+        text = json.dumps(to_geojson(self._require_plan(), self.area), indent=2)
+        Path(path).write_text(text, encoding="utf-8")
 
     def export_svg(self, path: str) -> None:
-        Path(path).write_text(to_svg(self._require_plan(), self.area, self.sorties))
+        Path(path).write_text(
+            to_svg(self._require_plan(), self.area, self.sorties), encoding="utf-8"
+        )
 
     def export_plans(self, path: str) -> list[str]:
         """Write one .plan, or numbered files (name_1.plan, ...) when several sorties are needed."""
@@ -112,8 +115,8 @@ class PlannerModel:
             for i, so in enumerate(self.sorties, start=1):
                 part = out.with_name(f"{out.stem}_{i}{out.suffix}")
                 data = to_qgc_plan(dataclasses.replace(plan, waypoints=so.waypoints))
-                part.write_text(json.dumps(data, indent=2))
+                part.write_text(json.dumps(data, indent=2), encoding="utf-8")
                 written.append(str(part))
             return written
-        out.write_text(json.dumps(to_qgc_plan(plan), indent=2))
+        out.write_text(json.dumps(to_qgc_plan(plan), indent=2), encoding="utf-8")
         return [str(out)]

@@ -51,6 +51,14 @@ def to_svg(
     ox = (width_px - map_w) / 2
     oy = header + pad
 
+    title = "SweepSAR survey preview"
+    sortie_count = len(sorties) if sorties else 1
+    desc = (
+        f"Survey of {plan.area_m2 / 10_000:.2f} ha: {plan.line_count} flight lines, "
+        f"{plan.distance_m / 1000:.2f} km, {plan.flight_time_s / 60:.1f} min, "
+        f"{sortie_count} {'sortie' if sortie_count == 1 else 'sorties'}."
+    )
+
     def px(p):
         return ox + (p[0] - xmin) * scale, oy + (ymax - p[1]) * scale
 
@@ -60,8 +68,11 @@ def to_svg(
     out = [
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width_px}" height="{height_px}" '
-            f'viewBox="0 0 {width_px} {height_px}" font-family="{FONT}">'
+            f'viewBox="0 0 {width_px} {height_px}" font-family="{FONT}" role="img" '
+            f'aria-labelledby="svg-title svg-desc">'
         ),
+        f'<title id="svg-title">{escape(title)}</title>',
+        f'<desc id="svg-desc">{escape(desc)}</desc>',
         f'<rect width="{width_px}" height="{height_px}" rx="18" fill="{BG}"/>',
         (
             f'<rect x="{pad / 2}" y="{header}" width="{width_px - pad}" '
@@ -139,7 +150,7 @@ def to_svg(
     out.append(f'<text x="{pad + bar_px + 10:.1f}" y="{fy + 5}" fill="{MUTED}" font-size="13">'
                f'{_label(bar_m)}</text>')
     if sorties and len(sorties) > 1:
-        lx = width_px - pad
+        lx = float(width_px - pad)
         for i in reversed(range(len(sorties))):
             s = sorties[i]
             text = f"Sortie {i + 1}  {s.flight_time_s / 60:.1f} min"

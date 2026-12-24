@@ -6,7 +6,7 @@ import pytest
 
 tk = pytest.importorskip("tkinter")
 
-from sweepsar.gui import App
+from sweepsar.gui import App  # noqa: E402
 
 EX = str(Path(__file__).parent.parent / "examples" / "flood_plain.geojson")
 

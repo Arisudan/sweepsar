@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "properties": {"name": "fictional L-shaped concave search area near Chennai"},
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [80.0, 13.0],
+        [80.0028, 13.0],
+        [80.0028, 13.0013],
+        [80.0014, 13.0013],
+        [80.0014, 13.0027],
+        [80.0, 13.0027],
+        [80.0, 13.0]
+      ]
+    ]
+  }
+}

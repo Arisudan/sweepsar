@@ -15,13 +15,13 @@ Python 3.9 or newer. There are no runtime dependencies.
 Provide a polygon as **GeoJSON** (coordinates are `[longitude, latitude]`) or **KML**
 (for example drawn in Google Earth and exported). Only the first polygon in the file is used.
 Holes in that polygon (GeoJSON inner rings, KML `innerBoundaryIs`) are **keep-out zones**; see below.
-See `examples/field.geojson` and `examples/field.kml`.
+See `examples/field.geojson`, `examples/field.kml`, `examples/triangle.geojson`, and `examples/l_shaped_field.geojson`.
 
 ### Keep-out zones
 
 Mark lakes, buildings, masts or no-fly areas so the plan never enters them:
 
-- as holes in the area polygon (`examples/field_with_keepouts.geojson` has a pond and a building), or
+- as holes in the area polygon (`examples/field_with_keepouts.geojson` has a pond and a building, and `examples/field_with_keepout.kml` shows a KML `innerBoundaryIs` hole), or
 - as separate files: `sweepsar plan area.geojson ... --keepout no-fly.geojson` (every polygon in each
   file is a zone, repeatable), or
 - in the desktop app with **Draw keep-out**.
@@ -48,6 +48,7 @@ sweepsar plan examples/field.geojson --altitude 60 --speed 10 --endurance-min 20
 | `--endurance-min` | Battery endurance in minutes, enables the battery check and sorties | off |
 | `--reserve` | Fraction of the battery held back | 0.25 |
 | `--geojson-out`, `--plan-out`, `--svg-out` | Output files | off |
+| `--json` | Print the summary as machine-readable JSON in SI units | off |
 
 Lines along the long side of the area usually mean fewer lines and fewer turns, but on concave shapes the extra transit across notches can make the total path longer. Try two or three headings and compare (on the bundled `flood_plain.geojson`, heading 0 gives 7.13 km and heading 90 gives 8.63 km).
 
@@ -69,6 +70,8 @@ starts at the last known point and grows until it covers at least `2 x radius` o
 battery, allowance and output options work as for `plan`; `--heading` sets the direction of the first leg.
 The path is one flight starting at the datum, with no sorties, and it does not know about keep-out zones.
 Use it for a small, high-probability area first, then cover the wider area with `plan`.
+
+Add `--json` to print the same machine-readable summary as `plan --json` (`sorties` is empty).
 
 ## 3. Read the result
 

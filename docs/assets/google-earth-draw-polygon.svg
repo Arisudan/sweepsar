@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-labelledby="title description">
+  <title id="title">Illustration: draw a search-area polygon in Google Earth Pro</title>
+  <desc id="description">A simplified map view with an outlined search area and a New Polygon dialog.</desc>
+  <rect width="900" height="500" rx="12" fill="#f3f5f7"/>
+  <rect x="1" y="1" width="898" height="498" rx="12" fill="none" stroke="#aab3bb" stroke-width="2"/>
+  <rect x="1" y="1" width="898" height="38" rx="12" fill="#e2e6e9"/>
+  <circle cx="20" cy="20" r="6" fill="#ed6a5e"/>
+  <circle cx="40" cy="20" r="6" fill="#f4bf4f"/>
+  <circle cx="60" cy="20" r="6" fill="#61c454"/>
+  <text x="450" y="25" text-anchor="middle" fill="#263238" font-family="Arial, sans-serif" font-size="15">Google Earth Pro — illustrative view</text>
+  <rect x="1" y="39" width="205" height="460" fill="#f7f8f9"/>
+  <line x1="206" y1="39" x2="206" y2="499" stroke="#c4cbd0"/>
+  <text x="18" y="68" fill="#27343b" font-family="Arial, sans-serif" font-size="15" font-weight="bold">Places</text>
+  <text x="28" y="99" fill="#48545b" font-family="Arial, sans-serif" font-size="13">▾ My Places</text>
+  <rect x="18" y="115" width="170" height="28" rx="4" fill="#e6f2fa"/>
+  <text x="37" y="134" fill="#25343c" font-family="Arial, sans-serif" font-size="13">◉ Search Area</text>
+  <rect x="206" y="39" width="693" height="460" fill="#dce8d8"/>
+  <path d="M206 115 C300 95 360 148 440 128 S570 90 650 135 S790 155 899 103 L899 205 C790 241 730 213 650 250 S495 280 420 233 S300 196 206 230Z" fill="#c6d9bb"/>
+  <path d="M206 350 C305 312 348 353 432 335 S595 330 670 370 S810 416 899 385 L899 499 L206 499Z" fill="#c6d9bb"/>
+  <path d="M240 295 C330 265 395 292 452 252 S545 191 607 218 S706 288 779 267 S854 235 899 248" fill="none" stroke="#f8f7ed" stroke-width="17"/>
+  <path d="M240 295 C330 265 395 292 452 252 S545 191 607 218 S706 288 779 267 S854 235 899 248" fill="none" stroke="#d3c7a6" stroke-width="2"/>
+  <path d="M326 164 L705 149 L762 340 L537 390 L339 320Z" fill="#3ba66b" fill-opacity=".25" stroke="#087e45" stroke-width="4"/>
+  <g fill="#fff" stroke="#087e45" stroke-width="3">
+    <circle cx="326" cy="164" r="7"/><circle cx="705" cy="149" r="7"/>
+    <circle cx="762" cy="340" r="7"/><circle cx="537" cy="390" r="7"/>
+    <circle cx="339" cy="320" r="7"/>
+  </g>
+  <path d="M692 78 L712 78 L712 96 L692 96Z" fill="#fff" stroke="#59656c"/>
+  <path d="M697 91 L703 83 L708 91Z" fill="none" stroke="#087e45" stroke-width="2"/>
+  <text x="722" y="92" fill="#35434b" font-family="Arial, sans-serif" font-size="12">Add Polygon</text>
+  <rect x="480" y="48" width="350" height="134" rx="5" fill="#fff" stroke="#75828a" stroke-width="2"/>
+  <rect x="480" y="48" width="350" height="28" rx="5" fill="#e7ebee"/>
+  <text x="495" y="67" fill="#263238" font-family="Arial, sans-serif" font-size="13" font-weight="bold">New Polygon</text>
+  <text x="497" y="99" fill="#39474f" font-family="Arial, sans-serif" font-size="12">Name:</text>
+  <rect x="540" y="84" width="268" height="24" rx="3" fill="#fff" stroke="#aab3bb"/>
+  <text x="550" y="101" fill="#263238" font-family="Arial, sans-serif" font-size="12">Search Area</text>
+  <text x="497" y="127" fill="#59656c" font-family="Arial, sans-serif" font-size="11">Click the map to add boundary points;</text>
+  <text x="497" y="143" fill="#59656c" font-family="Arial, sans-serif" font-size="11">click OK when the outline is complete.</text>
+  <rect x="727" y="151" width="42" height="21" rx="3" fill="#e9eef1" stroke="#aab3bb"/>
+  <text x="748" y="166" text-anchor="middle" fill="#263238" font-family="Arial, sans-serif" font-size="11">OK</text>
+</svg>

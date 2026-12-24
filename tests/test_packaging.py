@@ -10,7 +10,7 @@ DESKTOP = ROOT / "packaging" / "linux" / "sweepsar.desktop"
 
 def test_desktop_entry_has_required_keys():
     keys = dict(
-        line.split("=", 1) for line in DESKTOP.read_text().splitlines() if "=" in line
+        line.split("=", 1) for line in DESKTOP.read_text(encoding="utf-8").splitlines() if "=" in line
     )
     assert keys["Type"] == "Application"
     assert keys["Exec"] == "sweepsar-gui"

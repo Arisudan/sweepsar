@@ -1,0 +1,8 @@
+{
+  "type": "Feature",
+  "properties": {"name": "fictional triangular search sector near Chennai"},
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[[80.0, 13.0], [80.0025, 13.0], [80.00125, 13.0022], [80.0, 13.0]]]
+  }
+}

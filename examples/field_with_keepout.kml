@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Placemark>
+    <name>example 200 m field with one keep-out hole</name>
+    <Polygon>
+      <outerBoundaryIs>
+        <LinearRing>
+          <coordinates>
+            80.0,13.0,0 80.001846,13.0,0 80.001846,13.001797,0 80.0,13.001797,0 80.0,13.0,0
+          </coordinates>
+        </LinearRing>
+      </outerBoundaryIs>
+      <innerBoundaryIs>
+        <LinearRing>
+          <coordinates>
+            80.00075,13.00075,0 80.00110,13.00075,0 80.00110,13.00105,0 80.00075,13.00105,0 80.00075,13.00075,0
+          </coordinates>
+        </LinearRing>
+      </innerBoundaryIs>
+    </Polygon>
+  </Placemark>
+</kml>

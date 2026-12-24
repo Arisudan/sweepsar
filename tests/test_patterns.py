@@ -86,7 +86,7 @@ def test_cli_square(tmp_path, capsys):
                "--speed", "8", "--endurance-min", "15", "--geojson-out", str(gj), "--plan-out", str(plan)])
     out = capsys.readouterr().out
     assert rc == 0 and "expanding square" in out and "battery:      OK" in out
-    assert json.loads(plan.read_text())["fileType"] == "Plan" and gj.exists()
+    assert json.loads(plan.read_text(encoding="utf-8"))["fileType"] == "Plan" and gj.exists()
 
 
 @pytest.mark.parametrize("center", ["13.08", "abc,def", "95,80", "13,200"])

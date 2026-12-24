@@ -67,6 +67,37 @@ def _on_boundary(p: XY, poly: list[XY], eps: float = 1e-7) -> bool:
     return False
 
 
+def _proper_crossing(a: XY, b: XY, c: XY, d: XY) -> bool:
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    ex, ey = d[0] - c[0], d[1] - c[1]
+    den = dx * ey - dy * ex
+    if abs(den) < 1e-12:
+        return False
+    t = ((c[0] - a[0]) * ey - (c[1] - a[1]) * ex) / den
+    u = ((c[0] - a[0]) * dy - (c[1] - a[1]) * dx) / den
+    return 1e-9 < t < 1.0 - 1e-9 and 1e-9 < u < 1.0 - 1e-9
+
+
+def is_simple(points: list[XY]) -> bool:
+    """True when non-adjacent polygon edges have no proper crossings.
+
+    Touchings at a single shared vertex are allowed; only proper crossings are rejected.
+    """
+    pts = points[:-1] if len(points) > 1 and points[0] == points[-1] else points
+    n = len(pts)
+    if n < 4:
+        return True
+    edges = [(pts[i], pts[(i + 1) % n]) for i in range(n)]
+    for i in range(n):
+        a, b = edges[i]
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue
+            if _proper_crossing(a, b, *edges[j]):
+                return False
+    return True
+
+
 def crosses_interior(a: XY, b: XY, poly: list[XY]) -> bool:
     """True if the segment a-b passes through the inside of `poly`.
 

@@ -35,6 +35,12 @@ def test_battery_check():
     assert plan_survey(square(), 60, 10, endurance_min=10).fits_battery is True
 
 
+@pytest.mark.parametrize("endurance_min", [0, -3])
+def test_rejects_non_positive_endurance(endurance_min):
+    with pytest.raises(ValueError, match="^endurance_min must be positive$"):
+        plan_survey(square(), 60, 10, endurance_min=endurance_min)
+
+
 def test_higher_altitude_needs_fewer_lines():
     low = plan_survey(square(), 30, 10)
     high = plan_survey(square(), 90, 10)
@@ -48,3 +54,12 @@ def test_rejects_bad_input():
         plan_survey(square()[:2], 60, 10)
     with pytest.raises(ValueError):
         plan_survey(square(), 60, 10, reserve_fraction=1.0)
+
+
+def test_rejects_self_intersecting_area_and_keepout():
+    bowtie = [(13.0, 80.0), (13.002, 80.002), (13.0, 80.002), (13.002, 80.0)]
+    with pytest.raises(ValueError, match="the search area crosses itself"):
+        plan_survey(bowtie, 60, 10)
+    hole = [(13.0004, 80.0004), (13.0012, 80.0012), (13.0004, 80.0012), (13.0012, 80.0004)]
+    with pytest.raises(ValueError, match="a keep-out zone crosses itself"):
+        plan_survey(square(), 60, 10, holes=[hole])

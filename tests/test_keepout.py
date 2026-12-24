@@ -40,7 +40,8 @@ def test_kml_inner_boundaries(tmp_path):
         '<kml xmlns="http://www.opengis.net/kml/2.2"><Placemark><Polygon>'
         f"<outerBoundaryIs><LinearRing><coordinates>{ring}</coordinates></LinearRing></outerBoundaryIs>"
         f"<innerBoundaryIs><LinearRing><coordinates>{hole}</coordinates></LinearRing></innerBoundaryIs>"
-        "</Polygon></Placemark></kml>"
+        "</Polygon></Placemark></kml>",
+        encoding="utf-8",
     )
     outer, holes = load_area(str(path))
     assert len(outer) == 5 and len(holes) == 1 and holes[0][0] == (13.0008, 80.0008)
@@ -48,11 +49,14 @@ def test_kml_inner_boundaries(tmp_path):
 
 def test_keepout_files_every_polygon_is_a_zone(tmp_path):
     f = tmp_path / "zones.geojson"
-    sq = lambda x: [[x, 13.0], [x + 0.0002, 13.0], [x + 0.0002, 13.0002], [x, 13.0002], [x, 13.0]]
+
+    def sq(x):
+        return [[x, 13.0], [x + 0.0002, 13.0], [x + 0.0002, 13.0002], [x, 13.0002], [x, 13.0]]
+
     f.write_text(json.dumps({"type": "FeatureCollection", "features": [
         {"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": [sq(80.0)]}},
         {"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": [sq(80.001)]}},
-    ]}))
+    ]}), encoding="utf-8")
     assert len(load_polygons(str(f))) == 2
     assert len(load_keepouts([str(f)])) == 2
 
@@ -147,13 +151,16 @@ def test_cli_with_keepouts_and_outputs(tmp_path, capsys):
                "--endurance-min", "6", "--geojson-out", str(out)])
     text = capsys.readouterr().out
     assert rc == 0 and "keep-out:     2 zone(s)" in text
-    assert len(json.loads(out.read_text())["features"][0]["geometry"]["coordinates"]) == 3
+    assert len(json.loads(out.read_text(encoding="utf-8"))["features"][0]["geometry"]["coordinates"]) == 3
 
 
 def test_cli_keepout_file_option(tmp_path, capsys):
     z = tmp_path / "z.geojson"
-    z.write_text(json.dumps({"type": "Polygon", "coordinates": [[
-        [80.0007, 13.0007], [80.0011, 13.0007], [80.0011, 13.0011], [80.0007, 13.0011], [80.0007, 13.0007]]]}))
+    z.write_text(
+        json.dumps({"type": "Polygon", "coordinates": [[
+            [80.0007, 13.0007], [80.0011, 13.0007], [80.0011, 13.0011], [80.0007, 13.0011], [80.0007, 13.0007]]]}),
+        encoding="utf-8",
+    )
     rc = main(["plan", "examples/field.geojson", "--altitude", "60", "--speed", "10",
                "--keepout", str(z), "--keepout-buffer", "3"])
     assert rc == 0 and "keep-out:     1 zone(s)" in capsys.readouterr().out

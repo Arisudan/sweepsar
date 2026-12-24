@@ -2,11 +2,24 @@
 
 from __future__ import annotations
 
+import csv
+from io import StringIO
+
 from .geo import LatLon
 from .mission import MissionPlan
 
 MAV_CMD_NAV_WAYPOINT = 16
 MAV_FRAME_GLOBAL_RELATIVE_ALT = 3
+
+
+def to_csv(plan: MissionPlan) -> str:
+    """Return waypoint coordinates and altitude as CSV text."""
+    output = StringIO()
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(["index", "lat", "lon", "altitude_m"])
+    for i, (lat, lon) in enumerate(plan.waypoints, start=1):
+        writer.writerow([i, f"{lat:.7f}", f"{lon:.7f}", plan.altitude_m])
+    return output.getvalue()
 
 
 def to_geojson(plan: MissionPlan, area: list[LatLon]) -> dict:
