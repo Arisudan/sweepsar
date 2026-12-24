@@ -51,7 +51,7 @@ def to_geojson(plan: MissionPlan, area: list[LatLon]) -> dict:
     }
 
 
-def to_qgc_plan(plan: MissionPlan) -> dict:
+def to_qgc_plan(plan: MissionPlan, home: LatLon | None = None) -> dict:
     """A minimal QGroundControl mission containing only the survey waypoints.
 
     Takeoff, return-to-launch and failsafes are deliberately left to the operator to add and
@@ -70,7 +70,7 @@ def to_qgc_plan(plan: MissionPlan) -> dict:
             "params": [0, 0, 0, None, lat, lon, plan.altitude_m],
             "type": "SimpleItem",
         })
-    home_lat, home_lon = plan.waypoints[0]
+    home_lat, home_lon = home or plan.waypoints[0]  # sorties share one launch point
     return {
         "fileType": "Plan",
         "geoFence": {"circles": [], "polygons": [], "version": 2},

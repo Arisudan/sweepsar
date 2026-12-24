@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 
 from .geo import LatLon, LocalFrame
-from .mission import MissionPlan
+from .mission import MissionPlan, require_finite
 from .planner import swath_width_m, track_spacing_m
 
 MAX_LEGS = 1000
@@ -58,6 +58,10 @@ def plan_expanding_square(
     the aircraft has to get there first. Flight time is a lower bound, as for `plan_survey`; the
     pattern is one continuous flight and is not split into sorties.
     """
+    require_finite(radius_m=radius_m, altitude_m=altitude_m, speed_ms=speed_ms,
+                   side_overlap=side_overlap, heading_deg=heading_deg, sensor_width_mm=sensor_width_mm,
+                   focal_length_mm=focal_length_mm, endurance_min=endurance_min,
+                   reserve_fraction=reserve_fraction, turn_time_s=turn_time_s, fixed_time_s=fixed_time_s)
     if speed_ms <= 0:
         raise ValueError("speed_ms must be positive")
     if not 0 <= reserve_fraction < 1:

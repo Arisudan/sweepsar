@@ -40,6 +40,12 @@ class MissionPlan:
     turns: int = 0
 
 
+def require_finite(**values: float | None) -> None:
+    for name, value in values.items():
+        if value is not None and not math.isfinite(value):
+            raise ValueError(f"{name} must be a finite number")
+
+
 def plan_survey(
     polygon: list[LatLon],
     altitude_m: float,
@@ -66,6 +72,11 @@ def plan_survey(
     grown by `keepout_buffer_m` first. Zones are expected to be simple (non-self-intersecting)
     rings. Very concave zones grow imprecisely, so draw any margin you need into the ring itself.
     """
+    require_finite(altitude_m=altitude_m, speed_ms=speed_ms, side_overlap=side_overlap,
+                   heading_deg=heading_deg, sensor_width_mm=sensor_width_mm,
+                   focal_length_mm=focal_length_mm, endurance_min=endurance_min,
+                   reserve_fraction=reserve_fraction, keepout_buffer_m=keepout_buffer_m,
+                   turn_time_s=turn_time_s, fixed_time_s=fixed_time_s)
     if speed_ms <= 0:
         raise ValueError("speed_ms must be positive")
     if endurance_min is not None and endurance_min <= 0:
