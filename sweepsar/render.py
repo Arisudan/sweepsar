@@ -151,10 +151,21 @@ def to_svg(
                f'{_label(bar_m)}</text>')
     if sorties and len(sorties) > 1:
         lx = float(width_px - pad)
-        for i in reversed(range(len(sorties))):
-            s = sorties[i]
-            text = f"Sortie {i + 1}  {s.flight_time_s / 60:.1f} min"
-            lx -= 8 * len(text) * 0.78 + 34
+        left = pad + bar_px + 90  # keep clear of the scale bar and its label
+        texts = [f"Sortie {i + 1}  {s.flight_time_s / 60:.1f} min" for i, s in enumerate(sorties)]
+        widths = [8 * len(t) * 0.78 + 34 for t in texts]
+        shown = len(sorties)
+        if sum(widths) > lx - left:  # not everything fits: show the first ones and count the rest
+            room = lx - left - 110
+            shown = 0
+            while shown < len(sorties) and sum(widths[:shown + 1]) <= room:
+                shown += 1
+            lx -= 110
+            out.append(f'<text x="{lx + 20:.1f}" y="{fy + 5}" fill="{MUTED}" font-size="13">'
+                       f'+{len(sorties) - shown} more</text>')
+        for i in reversed(range(shown)):
+            text = texts[i]
+            lx -= widths[i]
             out.append(f'<rect x="{lx:.1f}" y="{fy - 6}" width="14" height="4" rx="2" '
                        f'fill="{PALETTE[i % len(PALETTE)]}"/>')
             out.append(f'<text x="{lx + 20:.1f}" y="{fy + 5}" fill="{MUTED}" font-size="13">{escape(text)}</text>')

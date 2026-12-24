@@ -47,7 +47,7 @@ class PlannerModel:
         return self.plan is not None and self.params != self._planned
 
     def load_area(self, path: str) -> None:
-        outer, holes = load_area(path)
+        outer, holes = load_area(path)  # validates every ring, so nothing below can half-apply
         self.set_area(outer)
         for h in holes:
             self.add_keepout(h)
@@ -121,7 +121,7 @@ class PlannerModel:
             written = []
             for i, so in enumerate(self.sorties, start=1):
                 part = out.with_name(f"{out.stem}_{i}{out.suffix}")
-                data = to_qgc_plan(dataclasses.replace(plan, waypoints=so.waypoints))
+                data = to_qgc_plan(dataclasses.replace(plan, waypoints=so.waypoints), home=plan.waypoints[0])
                 part.write_text(json.dumps(data, indent=2), encoding="utf-8")
                 written.append(str(part))
             return written

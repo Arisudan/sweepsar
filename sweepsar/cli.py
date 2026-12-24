@@ -64,7 +64,7 @@ def _kml_polygons(path: str) -> list[list[list[LatLon]]]:
 
 
 def _geojson_polygons(path: str) -> list[list[list[LatLon]]]:
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:  # many Windows tools write a BOM
         obj = json.load(fh)
     if obj.get("type") == "FeatureCollection":
         geoms = [f.get("geometry") or {} for f in obj.get("features", [])]
@@ -73,16 +73,34 @@ def _geojson_polygons(path: str) -> list[list[list[LatLon]]]:
     else:
         geoms = [obj]
     return [
-        [[(lat, lon) for lon, lat in ring] for ring in g["coordinates"]]
+        [[(float(c[1]), float(c[0])) for c in ring] for ring in g["coordinates"]]  # c[2]: altitude, unused
         for g in geoms
         if g.get("type") == "Polygon"
     ]
 
 
+def _check_ring(ring: list[LatLon]) -> None:
+    corners = ring[:-1] if len(ring) > 1 and ring[0] == ring[-1] else ring
+    if len(corners) < 3:
+        raise ValueError("every polygon ring needs at least 3 corners")
+    if not all(-90 <= lat <= 90 and -180 <= lon <= 180 for lat, lon in ring):
+        raise ValueError("latitude must be within -90..90 and longitude within -180..180 "
+                         "(GeoJSON and KML list longitude first)")
+    lons = [lon for _, lon in ring]
+    if max(lons) - min(lons) > 180:
+        raise ValueError("areas that cross the 180 degree meridian are not supported")
+
+
 def load_polygons(path: str) -> list[tuple[list[LatLon], list[list[LatLon]]]]:
     """Every Polygon in a GeoJSON or KML file as (outer ring, [hole rings]), in (lat, lon)."""
     kind = "KML" if path.lower().endswith(".kml") else "GeoJSON"
-    rings = _kml_polygons(path) if kind == "KML" else _geojson_polygons(path)
+    try:
+        rings = _kml_polygons(path) if kind == "KML" else _geojson_polygons(path)
+    except (AttributeError, TypeError, IndexError, KeyError) as exc:
+        raise ValueError(f"malformed {kind} file: {type(exc).__name__}: {exc}") from exc
+    for polygon in rings:
+        for ring in polygon:
+            _check_ring(ring)
     if not rings:
         raise ValueError(f"no Polygon found in the {kind} file")
     return [(r[0], r[1:]) for r in rings]
@@ -136,7 +154,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
         if sorties and len(sorties) > 1:
             for i, so in enumerate(sorties, start=1):
                 part = out.with_name(f"{out.stem}_{i}{out.suffix}")
-                data = to_qgc_plan(dataclasses.replace(m, waypoints=so.waypoints))
+                data = to_qgc_plan(dataclasses.replace(m, waypoints=so.waypoints), home=m.waypoints[0])
                 part.write_text(json.dumps(data, indent=2), encoding="utf-8")
                 written.append(str(part))
         else:

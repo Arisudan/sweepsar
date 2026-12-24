@@ -6,6 +6,15 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Every sortie `.plan` sets planned home to the shared launch point.
+- GeoJSON with altitude values or a UTF-8 BOM now loads.
+- Malformed area files give an error message instead of a traceback.
+- Out-of-range coordinates and areas crossing the 180 degree meridian are rejected.
+- NaN and infinite parameters are rejected.
+- Plans needing more than 5000 flight lines are rejected.
+- The SVG sortie legend stays on the canvas.
+
 ## [0.4.1] - 2026-12-24
 
 ### Added

@@ -8,6 +8,8 @@ from .geo import XY
 
 Segment = tuple[XY, XY]
 
+MAX_LINES = 5000
+
 
 def swath_width_m(altitude_m: float, sensor_width_mm: float, focal_length_mm: float) -> float:
     """Ground width imaged by one frame, from the pinhole camera model."""
@@ -89,6 +91,9 @@ def sweep_lines(
     if height <= 0:
         raise ValueError("polygon has zero area")
     n = max(1, math.ceil(height / spacing_m))
+    if n > MAX_LINES:
+        raise ValueError(f"the area needs more than {MAX_LINES} flight lines: "
+                         "fly higher, lower the side overlap or split the area")
     step = height / n
 
     segments: list[Segment] = []
