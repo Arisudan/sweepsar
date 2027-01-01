@@ -28,7 +28,7 @@ Issues = "https://github.com/Arisudan/sweepsar/issues"
 Changelog = "https://github.com/Arisudan/sweepsar/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "ruff==0.14.10", "pre-commit>=3", "mypy>=1.10"]
+dev = ["pytest>=7", "ruff==0.17.8", "pre-commit>=3", "mypy>=1.10"]
 
 [project.scripts]
 sweepsar = "sweepsar.cli:main"
